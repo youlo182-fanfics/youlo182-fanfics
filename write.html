@@ -162,6 +162,15 @@ body:not(.light) [data-pov="3"]{color:#8FD694 !important;}
 #syncConflict{display:none;position:relative;z-index:5;background:#FED20D;color:#161D26;padding:10px 14px;font-size:14px;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center;font-weight:600;}
 #syncConflict button{background:#161D26;color:#fff;border:none;border-radius:8px;padding:6px 10px;font-weight:700;cursor:pointer;font-family:inherit;}
 .split-fmt button{background:rgba(255,255,255,.1);border:1px solid var(--line);color:var(--ink);border-radius:8px;cursor:pointer;font-size:15px;font-weight:700;padding:8px 14px;transition:.12s;} .split-fmt button:hover{background:var(--accent);color:#fff;}
+
+  /* Fond decoratif en vagues (derriere le contenu, ne touche pas les zones de lecture) */
+  body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:url("/assets/bg/vagues-sombre.svg") center/cover no-repeat;}
+  body.light::before{background-image:url("/assets/bg/vagues-clair.svg");}
+  @media (max-width:700px){
+    body::before{background:url("/assets/bg/mobile-bas-sombre.svg") left bottom/82vw auto no-repeat;}
+    body.light::before{background-image:url("/assets/bg/mobile-bas-clair.svg");}
+  }
+  @media print{ body::before, body::after{ display:none; } }
 </style>
 </head>
 <body>

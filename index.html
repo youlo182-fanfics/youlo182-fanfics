@@ -500,6 +500,17 @@
 .share-btn:hover{ background:var(--accent); color:#fff; }
   .chapter-retry{background:var(--accent);color:#fff;border:none;border-radius:999px;padding:10px 22px;font-size:15px;font-weight:700;cursor:pointer;margin-top:8px}
   .chapter-retry:hover{background:var(--accent-l)}
+
+  /* Fond decoratif en vagues (derriere le contenu, ne touche pas les zones de lecture) */
+  body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:url("/assets/bg/vagues-sombre.svg") center/cover no-repeat;}
+  body.light::before{background-image:url("/assets/bg/vagues-clair.svg");}
+  @media (max-width:700px){
+    body::before{background:url("/assets/bg/mobile-bas-sombre.svg") left bottom/82vw auto no-repeat;}
+    body.light::before{background-image:url("/assets/bg/mobile-bas-clair.svg");}
+    body::after{content:"";position:absolute;top:0;left:0;right:0;height:340px;z-index:-1;pointer-events:none;background:url("/assets/bg/mobile-haut-sombre.svg") 0 0/100% 100% no-repeat;}
+    body.light::after{background-image:url("/assets/bg/mobile-haut-clair.svg");}
+  }
+  @media print{ body::before, body::after{ display:none; } }
 </style>
 </head>
 <body>

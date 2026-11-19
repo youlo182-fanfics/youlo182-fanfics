@@ -69,6 +69,15 @@
   .pager-btn:hover:not(:disabled){ background:var(--accent); color:#fff; }
   .pager-btn:disabled{ opacity:.4; cursor:not-allowed; border-color:var(--line); color:var(--muted); }
   .pager-info{ font-size:12.5px; color:var(--muted); }
+
+  /* Fond decoratif en vagues (derriere le contenu, ne touche pas les zones de lecture) */
+  body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:url("/assets/bg/vagues-sombre.svg") center/cover no-repeat;}
+  body.light::before{background-image:url("/assets/bg/vagues-clair.svg");}
+  @media (max-width:700px){
+    body::before{background:url("/assets/bg/mobile-bas-sombre.svg") left bottom/82vw auto no-repeat;}
+    body.light::before{background-image:url("/assets/bg/mobile-bas-clair.svg");}
+  }
+  @media print{ body::before, body::after{ display:none; } }
 </style>
 </head>
 <body>
