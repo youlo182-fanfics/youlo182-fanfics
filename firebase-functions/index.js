@@ -580,6 +580,7 @@ exports.newsletterCheck = onSchedule({ schedule: "every 30 minutes", timeZone: "
   // Que faut-il annoncer ?
   const todo = [];
   stories.forEach((s) => {
+    if (s.mailHold) return;   // "mailHold": true dans stories.json = aucun mail auto (test/validation de Julie)
     const k = known[s.id];
     const when = realDate(s.releaseAt);
     const isTeaser = when > now && !s.noCountdown;
