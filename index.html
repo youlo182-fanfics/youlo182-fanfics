@@ -19,12 +19,12 @@
 <meta property="og:site_name" content="Youlo182 — Fanfictions">
 <meta property="og:title" content="Youlo182 — Fanfictions Marina & Station 19">
 <meta property="og:description" content="Les fanfictions de Julie Cacciola (Youlo182) — Carina & Maya, en avant-première ici. 💛">
-<meta property="og:image" content="https://youlo182-fanfics.pages.dev/assets/what-a-lie-banner.jpeg">
+<meta property="og:image" content="https://youlo182-fanfics.pages.dev/assets/santa-cant-you-hear-me-banner.jpeg">
 <meta property="og:url" content="https://youlo182-fanfics.pages.dev/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Youlo182 — Fanfictions Marina & Station 19">
 <meta name="twitter:description" content="Les fanfictions de Julie Cacciola (Youlo182) — Carina & Maya, en avant-première ici. 💛">
-<meta name="twitter:image" content="https://youlo182-fanfics.pages.dev/assets/what-a-lie-banner.jpeg">
+<meta name="twitter:image" content="https://youlo182-fanfics.pages.dev/assets/santa-cant-you-hear-me-banner.jpeg">
 <title>Julie Cacciola — Youlo182 · Fanfictions</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -284,9 +284,11 @@
     background:var(--card); border:2px solid var(--accent-l); box-shadow:0 8px 28px rgba(0,0,0,.4);
     align-items:stretch;
   }
+  .teaser{ flex-direction:column; }
+  /* Banniere 16:9 affichee en entier (titre de l'affiche jamais coupe), texte dessous */
   .teaser-img{
-    width:420px; flex-shrink:0; object-fit:cover; object-position:center top;
-    display:block; align-self:stretch;
+    width:100%; height:auto; flex-shrink:0; object-fit:contain; background:#0a1628;
+    display:block;
   }
   .teaser-text{
     flex:1; min-width:240px; padding:22px 24px; display:flex; flex-direction:column; justify-content:center;
@@ -599,7 +601,7 @@
 
     <!-- Bannière teaser : prochaine histoire (avec décompte + bouton) -->
     <div id="teaser" class="teaser">
-      <img class="teaser-img" src="assets/what-a-lie-banner.jpeg" alt="What A Lie" id="teaserImg">
+      <img class="teaser-img" src="assets/santa-cant-you-hear-me-banner.jpeg" alt="Santa Can't You Hear Me" id="teaserImg">
       <div class="teaser-text">
         <div class="teaser-badge" id="teaserBadge">✨ Bientôt</div>
         <h3 id="teaserTitle">What A Lie</h3>
@@ -3184,7 +3186,7 @@ async function loadRealStories(){
 
 // ==================== BANNIÈRE LANCEMENT : décompte + confettis ====================
 // Histoire mise en avant dans la bannière (doit avoir un "releaseAt" dans stories.json)
-var TEASER_STORY_ID = "sa-what-a-lie";
+var TEASER_STORY_ID = "os-santa-cant-you-hear-me";
 
 // ---- Confettis (léger, sans dépendance) ----
 function launchConfetti(duration){

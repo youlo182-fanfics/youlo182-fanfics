@@ -1,6 +1,41 @@
 {
   "stories": [
     {
+      "id": "os-santa-cant-you-hear-me",
+      "type": "oneshot",
+      "emoji": "🎄",
+      "path": "stories/oneshots/os-santa-cant-you-hear-me",
+      "tags": [
+        "Station 19",
+        "Marina",
+        "One Shot",
+        "Slow Burn",
+        "Université",
+        "Basket",
+        "Noël",
+        "Roommates"
+      ],
+      "cover": "stories/covers/santa-cant-you-hear-me.jpeg",
+      "banner": "assets/santa-cant-you-hear-me-banner.jpeg",
+      "releaseAt": "2026-12-25T14:00:00+01:00",
+      "mailHold": true,
+      "fr": {
+        "title": "Santa Can't You Hear Me",
+        "summary": "Nouvelle fac, nouvelle équipe, nouveau départ. Maya Bishop arrive à Notre Dame pour jouer chez les Fighting Irish, bien décidée à ne penser qu'au basket. C'était sans compter sur le bizutage de l'équipe : un tirage au sort, un gage… et Carina DeLuca, la capitaine italienne venue tout droit de Venise, qui est aussi sa colocataire. Entre elles, une seule règle : pas de sentiments. Mais entre les entraînements, les matchs, Jack, le receveur texan qui fait la cour à Maya, un tournoi sous le soleil des Bahamas et la magie de Noël qui envahit la maison de l'équipe, certaines règles deviennent difficiles à tenir. Surtout quand quelqu'un accroche du gui au-dessus de la porte. Une histoire Marina à l'université, entre amour et basket, secrets et traditions, jusqu'à la dernière note d'un karaoké de Noël. 🎄",
+        "chapters": [
+          "Santa Can't You Hear Me"
+        ]
+      },
+      "en": {
+        "title": "Santa Can't You Hear Me",
+        "summary": "New college, new team, fresh start. Maya Bishop arrives at Notre Dame to play for the Fighting Irish, determined to think about nothing but basketball. That was before the team's hazing: a random draw, a dare… and Carina DeLuca, the Italian captain straight from Venice, who also happens to be her roommate. Between them, one rule: no feelings. But between practices, games, Jack, the Texan wide receiver chasing Maya, a tournament under the Bahamas sun and the Christmas magic taking over the team house, some rules get hard to keep. Especially when someone hangs mistletoe over the door. A Marina college story about love and basketball, secrets and traditions, all the way to the last note of a Christmas karaoke night. 🎄",
+        "chapters": [
+          "Santa Can't You Hear Me"
+        ]
+      },
+      "oscat": "marina"
+    },
+    {
       "id": "sa-what-a-lie",
       "type": "standalone",
       "emoji": "🪞",
