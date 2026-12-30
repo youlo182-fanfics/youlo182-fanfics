@@ -30,12 +30,32 @@
       "fr": {
         "title": "Lover, You Should've Come Over",
         "summary": "Lover, You Should've Come Over, c'est ma version de The Body, centrée sur Anya et Elise, le couple phare de la série. Ici, tout commence bien avant Halloween. 2004, lycée catholique Saint-Marc. Anya, capitaine des Lions, et Elise, sa co-capitaine, sont inséparables, et aucune des deux n'ose franchir la frontière qui les sépare. Puis la très pieuse Grace Franklin et la nouvelle venue Lisbeth Anderson passent l'audition pour intégrer l'équipe. Choisie par Anya et Elise, Grace est conviée à une soirée d'initiation dans un ancien couvent surnommé « Devil's House ». Un faux sacrifice « satanique », de l'ecstasy (« le corps de Satan »), et la soirée dérape : Grace fait un malaise grave et son cœur s'arrête sur le trajet. Paniquées, Anya et Lisbeth tentent d'étouffer l'affaire, avant qu'un rebondissement surnaturel ne relance le mystère. Au milieu de ce chaos, Anya garde un secret qu'elle ne peut avouer à personne. Surtout pas à Elise.",
-        "chapters": []
+        "chapters": [
+          "Chapitre 1 – 99 % ange",
+          "Chapitre 2 – Rien qu'entre nous",
+          "Chapitre 3 – Halloween",
+          "Chapitre 4 – Lover, You Should've Come Over",
+          "Chapitre 5 – La vérité",
+          "Chapitre 6 – À trois",
+          "Chapitre 7 – Les Régionales",
+          "Chapitre 8 – Le bal des débutantes",
+          "Épilogue"
+        ]
       },
       "en": {
         "title": "Lover, You Should've Come Over",
         "summary": "Lover, You Should've Come Over is my version of The Body, centred on Anya and Elise, the show's fan-favourite couple. Here, it all starts long before Halloween. 2004, Saint Mark's Catholic high school. Anya, captain of the Lions, and Elise, her co-captain, are inseparable, and neither of them dares to cross the line between them. Then devout Grace Franklin and newcomer Lisbeth Anderson try out for the squad. Picked by Anya and Elise, Grace is invited to an initiation party in an old convent nicknamed \"Devil's House\". A fake \"satanic\" sacrifice, some ecstasy (\"the body of Satan\"), and the night spirals: Grace collapses and her heart stops on the way. Panicked, Anya and Lisbeth try to cover it up, until a supernatural twist reignites the mystery. And in the middle of the chaos, Anya keeps a secret she can't tell anyone. Least of all Elise.",
-        "chapters": []
+        "chapters": [
+          "Chapter 1 – 99% Angel",
+          "Chapter 2 – Just Between Us",
+          "Chapter 3 – Halloween",
+          "Chapter 4 – Lover, You Should've Come Over",
+          "Chapter 5 – The Truth",
+          "Chapter 6 – The Three of Us",
+          "Chapter 7 – Regionals",
+          "Chapter 8 – The Debutante Ball",
+          "Epilogue"
+        ]
       },
       "marina": {
         "path": "stories/standalone/sa-lover-you-shouldve-come-over-marina",
@@ -49,10 +69,30 @@
           "Mystère"
         ],
         "fr": {
-          "chapters": []
+          "chapters": [
+            "Chapitre 1 – 99 % ange",
+            "Chapitre 2 – Rien qu'entre nous",
+            "Chapitre 3 – Halloween",
+            "Chapitre 4 – Lover, You Should've Come Over",
+            "Chapitre 5 – La vérité",
+            "Chapitre 6 – À trois",
+            "Chapitre 7 – Les Régionales",
+            "Chapitre 8 – Le bal des débutantes",
+            "Épilogue"
+          ]
         },
         "en": {
-          "chapters": []
+          "chapters": [
+            "Chapter 1 – 99% Angel",
+            "Chapter 2 – Just Between Us",
+            "Chapter 3 – Halloween",
+            "Chapter 4 – Lover, You Should've Come Over",
+            "Chapter 5 – The Truth",
+            "Chapter 6 – The Three of Us",
+            "Chapter 7 – Regionals",
+            "Chapter 8 – The Debutante Ball",
+            "Epilogue"
+          ]
         }
       }
     },
