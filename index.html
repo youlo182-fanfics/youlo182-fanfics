@@ -1858,7 +1858,7 @@ function renderLibrary(){
       '<div class="cover">'+coverImg(tomes[0])+'</div>'+
       '<div class="book-info" style="flex:1">'+
         '<div style="display:flex;align-items:center;gap:10px;margin-bottom:2px;"><h3>'+title+'</h3><span class="type-badge">'+(lang==='fr'?'Saga':'Series')+'</span></div>'+
-        '<div class="meta">'+nbTomes+(lang==='fr'?' tomes':' books')+(function(){ var nb=tomes.find(function(tb){ return newBadgeHTML(tb); }); return nb?newBadgeHTML(nb):''; })()+'</div>'+
+        '<div class="meta">'+nbTomes+(lang==='fr'?' tome':' book')+(nbTomes>1?'s':'')+viewsHTML(tomes.reduce(function(a,tb){ return a+(__viewStats[tb.id]||0); },0))+(function(){ var nb=tomes.find(function(tb){ return newBadgeHTML(tb); }); return nb?newBadgeHTML(nb):''; })()+'</div>'+
         '<div class="summary">'+summary+'</div>'+
         '<div class="tags">'+tags.map(t=>'<span class="tag">'+t+'</span>').join('')+'</div>'+
         '<div style="margin-top:10px;color:var(--accent-l);font-weight:700;font-size:13px;">'+(lang==='fr'?'Voir les tomes →':'View books →')+'</div>'+
@@ -1874,7 +1874,7 @@ function renderLibrary(){
       '<div class="cover">'+coverImg(b)+'</div>'+
       '<div class="book-info" style="flex:1">'+
         '<div style="display:flex;align-items:center;gap:10px;margin-bottom:2px;"><h3>'+d.title+'</h3><span class="type-badge">'+TYPE_LABEL[b.type]+'</span></div>'+
-        '<div class="meta">'+total+(lang==='fr'?' chapitre':' chapter')+(total>1?'s':'')+(__viewStats[b.id]?(' · 👁️ '+__viewStats[b.id]+(lang==='fr'?' lectures':' reads')):'')+newBadgeHTML(b)+'</div>'+
+        '<div class="meta">'+total+(lang==='fr'?' chapitre':' chapter')+(total>1?'s':'')+viewsHTML(__viewStats[b.id])+newBadgeHTML(b)+'</div>'+
         '<div class="summary">'+d.summary+'</div>'+
         ((b.notice && b.notice[lang]) ? '<div class="notice-marina">'+b.notice[lang]+'</div>' : '')+
         '<div class="tags">'+b.tags.map(t=>'<span class="tag">'+t+'</span>').join('')+'</div>'+
@@ -3201,6 +3201,8 @@ document.addEventListener('visibilitychange', function(){
 // Charge les vraies histoires depuis stories.json (chapitres à la demande).
 // Si le fichier est absent (ex: aperçu hors-ligne), on garde les démos.
 var __viewStats = {};   // bookId -> nombre de vues (depuis stats/totals.byStory)
+// Texte du compteur de vues sur les cartes ("1 lecture" au singulier, rien si 0)
+function viewsHTML(n){ if(!n) return ''; return ' · 👁️ '+n+(lang==='fr'?' lecture':' read')+(n>1?'s':''); }
 async function loadViewStats(){
   if(!firebaseReady || !db) return;
   try{
