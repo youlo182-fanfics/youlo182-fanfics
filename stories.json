@@ -1,6 +1,62 @@
 {
   "stories": [
     {
+      "id": "sa-lover-you-shouldve-come-over",
+      "type": "standalone",
+      "universe": "thebody",
+      "emoji": "🦁",
+      "path": "stories/standalone/sa-lover-you-shouldve-come-over",
+      "tags": [
+        "The Body",
+        "Anyalise",
+        "Lycée",
+        "2004",
+        "Slow Burn",
+        "Angst",
+        "Mystère"
+      ],
+      "cover": "stories/covers/lover-you-shouldve-come-over.jpeg",
+      "banner": "assets/lover-you-shouldve-come-over-banner.jpeg",
+      "releaseAt": "2027-01-01T12:01:00+01:00",
+      "mailHold": true,
+      "notice": {
+        "fr": "✨ Cette histoire sera aussi disponible en version Marina.",
+        "en": "✨ This story will also be available in a Marina version."
+      },
+      "mailNote": {
+        "fr": "✨ Cette histoire sera aussi disponible en version Marina.",
+        "en": "✨ This story will also be available in a Marina version."
+      },
+      "fr": {
+        "title": "Lover, You Should've Come Over",
+        "summary": "Lover, You Should've Come Over, c'est ma version de The Body, centrée sur Anya et Elise, le couple phare de la série. Ici, tout commence bien avant Halloween. 2004, lycée catholique Saint-Marc. Anya, capitaine des Lions, et Elise, sa co-capitaine, sont inséparables, et aucune des deux n'ose franchir la frontière qui les sépare. Puis la très pieuse Grace Franklin et la nouvelle venue Lisbeth Anderson passent l'audition pour intégrer l'équipe. Choisie par Anya et Elise, Grace est conviée à une soirée d'initiation dans un ancien couvent surnommé « Devil's House ». Un faux sacrifice « satanique », de l'ecstasy (« le corps de Satan »), et la soirée dérape : Grace fait un malaise grave et son cœur s'arrête sur le trajet. Paniquées, Anya et Lisbeth tentent d'étouffer l'affaire, avant qu'un rebondissement surnaturel ne relance le mystère. Au milieu de ce chaos, Anya garde un secret qu'elle ne peut avouer à personne. Surtout pas à Elise.",
+        "chapters": []
+      },
+      "en": {
+        "title": "Lover, You Should've Come Over",
+        "summary": "Lover, You Should've Come Over is my version of The Body, centred on Anya and Elise, the show's fan-favourite couple. Here, it all starts long before Halloween. 2004, Saint Mark's Catholic high school. Anya, captain of the Lions, and Elise, her co-captain, are inseparable, and neither of them dares to cross the line between them. Then devout Grace Franklin and newcomer Lisbeth Anderson try out for the squad. Picked by Anya and Elise, Grace is invited to an initiation party in an old convent nicknamed \"Devil's House\". A fake \"satanic\" sacrifice, some ecstasy (\"the body of Satan\"), and the night spirals: Grace collapses and her heart stops on the way. Panicked, Anya and Lisbeth try to cover it up, until a supernatural twist reignites the mystery. And in the middle of the chaos, Anya keeps a secret she can't tell anyone. Least of all Elise.",
+        "chapters": []
+      },
+      "marina": {
+        "path": "stories/standalone/sa-lover-you-shouldve-come-over-marina",
+        "tags": [
+          "Station 19",
+          "Marina",
+          "Lycée",
+          "2004",
+          "Slow Burn",
+          "Angst",
+          "Mystère"
+        ],
+        "fr": {
+          "chapters": []
+        },
+        "en": {
+          "chapters": []
+        }
+      }
+    },
+    {
       "id": "os-santa-cant-you-hear-me",
       "type": "oneshot",
       "emoji": "🎄",

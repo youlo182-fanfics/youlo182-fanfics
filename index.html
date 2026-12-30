@@ -19,12 +19,12 @@
 <meta property="og:site_name" content="Youlo182 — Fanfictions">
 <meta property="og:title" content="Youlo182 — Fanfictions Marina & Station 19">
 <meta property="og:description" content="Les fanfictions de Julie Cacciola (Youlo182) — Carina & Maya, en avant-première ici. 💛">
-<meta property="og:image" content="https://youlo182-fanfics.pages.dev/assets/santa-cant-you-hear-me-banner.jpeg">
+<meta property="og:image" content="https://youlo182-fanfics.pages.dev/assets/lover-you-shouldve-come-over-banner.jpeg">
 <meta property="og:url" content="https://youlo182-fanfics.pages.dev/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Youlo182 — Fanfictions Marina & Station 19">
 <meta name="twitter:description" content="Les fanfictions de Julie Cacciola (Youlo182) — Carina & Maya, en avant-première ici. 💛">
-<meta name="twitter:image" content="https://youlo182-fanfics.pages.dev/assets/santa-cant-you-hear-me-banner.jpeg">
+<meta name="twitter:image" content="https://youlo182-fanfics.pages.dev/assets/lover-you-shouldve-come-over-banner.jpeg">
 <title>Julie Cacciola — Youlo182 · Fanfictions</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -33,13 +33,13 @@
   :root{
     /* DARK (default): navy background + bordeaux header/buttons */
     --bg:#0a1628; --card:#122138; --ink:#e8eef6; --muted:#9fb0c6;
-    --accent:#8B1E3F; --accent-d:#6d1730; --accent-l:#b03d5e;
+    --accent:#8B1E3F; --accent-d:#6d1730; --accent-l:#b03d5e; --gold:#e8c15a;
     --line:#1e3050; --reader-bg:#0d1c30; --reader-text:#dce7f2;
   }
   body.light{
     /* LIGHT: light background + navy header/buttons */
     --bg:#eef2f8; --card:#ffffff; --ink:#1a2b42; --muted:#5f7085;
-    --accent:#1a3a5c; --accent-d:#12293f; --accent-l:#2e5a86;
+    --accent:#1a3a5c; --accent-d:#12293f; --accent-l:#2e5a86; --gold:#8a6510;
     --line:#d6e0ee; --reader-bg:#f7faff; --reader-text:#22374f;
   }
   *{box-sizing:border-box;margin:0;padding:0;}
@@ -513,6 +513,19 @@
     body.light::after{background-image:url("/assets/bg/mobile-haut-clair.svg");}
   }
   @media print{ body::before, body::after{ display:none; } }
+
+  /* The Body : mention version Marina + choix de version */
+  .notice-marina{font-weight:800;color:var(--gold);margin-top:8px;font-size:14px;}
+  .teaser .notice-marina{font-size:15px;}
+  .vp-overlay{position:fixed;inset:0;z-index:9000;background:rgba(5,10,20,.72);display:none;align-items:center;justify-content:center;padding:18px;}
+  .vp-box{background:var(--card);color:var(--ink);border-radius:18px;max-width:440px;width:100%;padding:24px 22px;box-shadow:0 18px 50px rgba(0,0,0,.5);text-align:center;}
+  .vp-box h3{font-family:'Cormorant Garamond',serif;font-size:26px;margin:0 0 6px;color:var(--accent-l);}
+  .vp-box p{color:var(--muted);font-size:15px;margin:0 0 16px;}
+  .vp-btn{display:block;width:100%;margin:10px 0;padding:14px 16px;border-radius:14px;border:2px solid var(--accent-l);background:transparent;color:var(--ink);font-size:16px;font-weight:700;cursor:pointer;text-align:left;}
+  .vp-btn small{display:block;font-weight:500;color:var(--muted);font-size:14px;margin-top:3px;}
+  .vp-btn:hover{background:var(--accent);color:#fff;}
+  .vp-btn:disabled{opacity:.5;cursor:default;background:transparent;color:var(--ink);}
+  .vp-close{margin-top:8px;background:none;border:none;color:var(--muted);font-size:14px;cursor:pointer;text-decoration:underline;}
 </style>
 </head>
 <body>
@@ -601,10 +614,11 @@
 
     <!-- Bannière teaser : prochaine histoire (avec décompte + bouton) -->
     <div id="teaser" class="teaser">
-      <img class="teaser-img" src="assets/santa-cant-you-hear-me-banner.jpeg" alt="Santa Can't You Hear Me" id="teaserImg">
+      <img class="teaser-img" src="assets/lover-you-shouldve-come-over-banner.jpeg" alt="Santa Can't You Hear Me" id="teaserImg">
       <div class="teaser-text">
         <div class="teaser-badge" id="teaserBadge">✨ Bientôt</div>
         <h3 id="teaserTitle">What A Lie</h3>
+        <p id="teaserNotice" class="notice-marina" style="display:none;"></p>
         <p id="teaserText">Une nouvelle histoire arrive très bientôt. Reste dans les parages, elle se dévoile ici en avant-première. 💛</p>
         <div id="teaserCountdown" class="teaser-countdown" style="display:none;">
           <div class="cd-box"><span id="cdD">0</span><small id="cdDL">j</small></div>
@@ -633,6 +647,13 @@
       <div class="filter-group" style="flex:1;min-width:200px;">
         <span class="flabel" id="searchLabel">Recherche</span>
         <input type="text" id="searchInput" class="search-input" name="recherche-histoire-" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" inputmode="search" readonly data-1p-ignore data-lpignore="true" data-form-type="other" aria-label="Rechercher une histoire" placeholder="🔍 Rechercher une histoire…">
+      </div>
+      <div class="filter-group" id="uniGroup" style="display:none;">
+        <span class="flabel" id="uniLabel">Univers</span>
+        <div class="chips" id="uniChips">
+          <button class="chip active" data-uni="station19">🚒 Station 19</button>
+          <button class="chip" data-uni="thebody">🖤 The Body</button>
+        </div>
       </div>
       <div class="filter-group">
         <span class="flabel" id="typeLabel">Type d'histoire</span>
@@ -958,6 +979,7 @@ let currentSaga=null;   // saga ouverte (nom de série) ou null
 let lang = safeGet('fanfic_lang','fr');
 let typeFilter = 'all';
 let osCatFilter = 'all';   // sous-catégorie one-shot
+let uniFilter = 'station19';   // univers : station19 / thebody
 let searchQuery = '';      // texte de recherche
 let pendingNext = null;
 let currentUser = null;
@@ -1206,6 +1228,7 @@ function applyUILang(){
   document.getElementById('typeLabel').textContent=t.typeLabel;
   var _sl=document.getElementById('searchLabel'); if(_sl) _sl.textContent=(lang==='fr'?'Recherche':'Search');
   var _si=document.getElementById('searchInput'); if(_si) _si.placeholder=(lang==='fr'?'🔍 Rechercher une histoire…':'🔍 Search a story…');
+  var _ul=document.getElementById('uniLabel'); if(_ul) _ul.textContent=(lang==='fr'?'Univers':'Universe');
   var _ol=document.getElementById('osCatLabel'); if(_ol) _ol.textContent=(lang==='fr'?'Catégorie':'Category');
   var _oc=document.querySelectorAll('#osCatChips .chip'); if(_oc&&_oc.length){ _oc[0].textContent=(lang==='fr'?'Toutes':'All'); _oc[3].textContent='🚒 Station 19'; }
   const tc=document.querySelectorAll('#typeChips .chip');
@@ -1258,6 +1281,14 @@ document.querySelectorAll('#typeChips .chip').forEach(function(c){
     // Afficher le sous-filtre uniquement pour One Shot
     document.getElementById('osCatGroup').style.display = (typeFilter==='oneshot') ? 'flex' : 'none';
     if(typeFilter!=='oneshot'){ osCatFilter='all'; document.querySelectorAll('#osCatChips .chip').forEach(x=>x.classList.toggle('active', x.dataset.oscat==='all')); }
+    renderLibrary();
+  };
+});
+// Univers (Station 19 / The Body)
+document.querySelectorAll('#uniChips .chip').forEach(function(c){
+  c.onclick=function(){
+    uniFilter=c.dataset.uni;
+    document.querySelectorAll('#uniChips .chip').forEach(x=>x.classList.toggle('active', x===c));
     renderLibrary();
   };
 });
@@ -1737,6 +1768,39 @@ window.doRestart=function(){
 };
 
 // ---- LIBRARY ----
+// ---- UNIVERS + TYPES ----
+// Histoire visible dans la liste : sortie, pas cachée (version Marina = fiche cachée), avec au moins 1 chapitre.
+function hasChapters(b){ return !!(((b.fr&&b.fr.chapters)||[]).length || ((b.en&&b.en.chapters)||[]).length); }
+function isListable(b){
+  if(b.hidden) return false;
+  if(b.releaseAt && Date.now() < new Date(b.releaseAt).getTime()) return false;
+  if(!hasChapters(b)) return false;   // sortie sans chapitres encore en ligne : on n'affiche pas une fiche vide
+  if(b.onlyLang && b.onlyLang!==lang) return false;
+  return true;
+}
+// Boutons Univers visibles seulement s'il y a plusieurs univers publiés ;
+// boutons de type masqués quand l'univers choisi n'a aucune histoire de ce type.
+function updateUniTypeChips(){
+  var unis={};
+  BOOKS.forEach(function(b){ if(isListable(b)) unis[b.universe||'station19']=1; });
+  var g=document.getElementById('uniGroup');
+  var multi=Object.keys(unis).length>1;
+  if(g) g.style.display = multi ? 'flex' : 'none';
+  if(!unis[uniFilter]){ uniFilter='station19'; }
+  document.querySelectorAll('#uniChips .chip').forEach(function(x){ x.classList.toggle('active', x.dataset.uni===uniFilter); x.style.display = unis[x.dataset.uni] ? '' : 'none'; });
+  var types={};
+  BOOKS.forEach(function(b){ if(isListable(b) && (b.universe||'station19')===uniFilter) types[b.type]=1; });
+  document.querySelectorAll('#typeChips .chip').forEach(function(x){
+    var t=x.dataset.type; x.style.display = (t==='all' || types[t] || searchQuery) ? '' : 'none';
+  });
+  if(typeFilter!=='all' && !types[typeFilter] && !searchQuery){
+    typeFilter='all';
+    document.querySelectorAll('#typeChips .chip').forEach(function(x){ x.classList.toggle('active', x.dataset.type==='all'); });
+  }
+  var og=document.getElementById('osCatGroup');
+  if(og) og.style.display = (typeFilter==='oneshot' && uniFilter==='station19') ? 'flex' : 'none';
+}
+
 // ---- LIBRARY (niveau 1 : catégories + sagas regroupées) ----
 function renderLibrary(){
   document.getElementById('library').style.display='block';
@@ -1751,9 +1815,12 @@ function renderLibrary(){
   try{ renderResumeLast(typeFilter==='all' && !searchQuery); }catch(e){ console.warn('resumeLast', e&&e.message); }
   currentSaga=null;
   bootstrapSeen();
+  try{ updateUniTypeChips(); }catch(e){ console.warn('uniChips', e&&e.message); }
   const books = BOOKS.filter(function(b){
     // Histoire programmee : masquee tant que la date de sortie n'est pas atteinte
-    if(b.releaseAt && Date.now() < new Date(b.releaseAt).getTime()) return false;
+    if(!isListable(b)) return false;
+    // Univers (ignoré pendant une recherche : on cherche partout)
+    if(!searchQuery && (b.universe||'station19')!==uniFilter) return false;
     if(typeFilter!=='all' && b.type!==typeFilter) return false;
     if(b.onlyLang && b.onlyLang!==lang) return false;   // one-shot d'une seule langue
     // Sous-catégorie one-shot (Marina / Stefanielle / Station 19)
@@ -1809,6 +1876,7 @@ function renderLibrary(){
         '<div style="display:flex;align-items:center;gap:10px;margin-bottom:2px;"><h3>'+d.title+'</h3><span class="type-badge">'+TYPE_LABEL[b.type]+'</span></div>'+
         '<div class="meta">'+total+(lang==='fr'?' chapitre':' chapter')+(total>1?'s':'')+(__viewStats[b.id]?(' · 👁️ '+__viewStats[b.id]+(lang==='fr'?' lectures':' reads')):'')+newBadgeHTML(b)+'</div>'+
         '<div class="summary">'+d.summary+'</div>'+
+        ((b.notice && b.notice[lang]) ? '<div class="notice-marina">'+b.notice[lang]+'</div>' : '')+
         '<div class="tags">'+b.tags.map(t=>'<span class="tag">'+t+'</span>').join('')+'</div>'+
         '<div class="progress-mini" id="pm_'+b.id+'" style="display:none;"><div class="bar"><div class="fill" style="width:0"></div></div><div class="lbl"></div></div>'+
       '</div>'+
@@ -1991,8 +2059,11 @@ window.resumeLastBook=function(){
   var last=getLastBook(); if(!last||!last.id) return;
   try{ openBook(last.id); }catch(e){ console.warn('resumeLastBook', e&&e.message); }
 };
-window.openBook=async function(id){
-  currentBook=BOOKS.find(b=>b.id===id);
+window.openBook=async function(id, picked){
+  var _b0=BOOKS.find(b=>b.id===id);
+  var _released = _b0 && !(_b0.releaseAt && Date.now() < new Date(_b0.releaseAt).getTime());
+  if(_b0 && _b0.marinaId && !picked && (_released || isAuthor)){ showVersionPicker(_b0); return; }
+  currentBook=_b0;
   // 🔒 Verrou de sortie : une histoire programmée reste inaccessible tant que sa date
   // de sortie n'est pas atteinte (même via lien direct ?story=ID). L'autrice (isAuthor)
   // peut la consulter en avance pour vérification.
@@ -3169,9 +3240,23 @@ async function loadRealStories(){
           releaseAt: s.releaseAt || null,   // date de sortie programmée (bannière/décompte)
           banner: s.banner || null,         // image paysage 16:9 pour la bannière d'accueil
           noCountdown: !!s.noCountdown,     // true = date pas encore fixée : badge Bientôt sans décompte
+          universe: s.universe || 'station19',   // univers : station19 / thebody
+          notice: s.notice || null,         // phrase en gras/couleur sous le synopsis (ex : version Marina)
+          marinaId: s.marina ? (s.id + '-marina') : null,
           fr: mapLang(s.fr),
           en: mapLang(s.en)
         };
+      });
+      // Version Marina d'une histoire : fiche cachée (même date, même affiche), proposée par la pop-up de choix.
+      data.stories.forEach(function(s){
+        if(!s.marina) return;
+        var base = real.find(function(b){ return b.id===s.id; }); if(!base) return;
+        function ml(L, B){ return { title: (L&&L.title)||B.title, summary: (L&&L.summary)||B.summary, chapters: ((L&&L.chapters)||[]).map(function(t){ return {title:t, text:null}; }) }; }
+        real.push(Object.assign({}, base, {
+          id: s.id + '-marina', path: s.marina.path, hidden: true, marinaOf: s.id, marinaId: null, notice: null,
+          tags: s.marina.tags || base.tags,
+          fr: ml(s.marina.fr, base.fr), en: ml(s.marina.en, base.en)
+        }));
       });
       // Remplace les démos par les vraies histoires.
       // Remplace les démos par les vraies histoires.
@@ -3186,7 +3271,7 @@ async function loadRealStories(){
 
 // ==================== BANNIÈRE LANCEMENT : décompte + confettis ====================
 // Histoire mise en avant dans la bannière (doit avoir un "releaseAt" dans stories.json)
-var TEASER_STORY_ID = "os-santa-cant-you-hear-me";
+var TEASER_STORY_ID = "sa-lover-you-shouldve-come-over";
 
 // ---- Confettis (léger, sans dépendance) ----
 function launchConfetti(duration){
@@ -3248,6 +3333,8 @@ function initTeaser(){
   // Texte de la banniere = synopsis de l'histoire (langue courante, sinon FR en secours)
   var syn = (story[lang]&&story[lang].summary) || (story.fr&&story.fr.summary) || '';
   if(txt && syn) txt.textContent = syn;
+  var _nt=document.getElementById('teaserNotice');
+  if(_nt){ var _n=story.notice && (story.notice[lang]||story.notice.fr); _nt.textContent=_n||''; _nt.style.display=_n?'':'none'; }
   window.__teaserSynopsis = syn;   // memorise pour le reafficher apres showLive/showSoon
 
   // Petit texte du bas (bilingue)
@@ -3278,8 +3365,16 @@ function initTeaser(){
   function tick(){
     var now=Date.now();
     var diff=releaseTs-now;
+    if(diff<=0 && !hasChapters(story)){
+      // Date passée mais chapitres pas encore en ligne : on reste sur "Bientôt", sans décompte.
+      showSoon(); if(cd) cd.style.display='none';
+      if(__teaserTimer){ clearInterval(__teaserTimer); __teaserTimer=null; }
+      return;
+    }
     if(diff<=0){
+      var _wasCounting=!!__teaserTimer;
       showLive();
+      if(_wasCounting){ try{ var _lb=document.getElementById('library'); if(_lb && _lb.style.display!=='none' && !currentSaga) renderLibrary(); }catch(e){} }
       if(__teaserTimer){ clearInterval(__teaserTimer); __teaserTimer=null; }
       // Confettis : au moment du passage à 0 (session en cours) OU pour tout nouveau visiteur après le lancement
       maybeCelebrate(releaseTs);
@@ -3308,6 +3403,24 @@ function initTeaser(){
   if(__teaserTimer){ clearInterval(__teaserTimer); __teaserTimer=null; }
   if(releaseTs>Date.now()){ __teaserTimer=setInterval(tick,1000); }
 }
+
+// ---- Pop-up : version originale (Anyalise) ou version Marina ----
+function showVersionPicker(b){
+  var en=(lang==='en'); var m=BOOKS.find(function(x){ return x.id===b.marinaId; });
+  var t=(b[lang]&&b[lang].title)||b.fr.title;
+  document.getElementById('vpTitle').textContent=t;
+  document.getElementById('vpText').textContent= en ? 'Which version do you want to read?' : 'Quelle version veux-tu lire ?';
+  var o=document.getElementById('vpOrig'), mb=document.getElementById('vpMarina');
+  var oOk=!!(b[lang]&&b[lang].chapters.length), mOk=!!(m && m[lang] && m[lang].chapters.length);
+  o.innerHTML='🖤 '+(en?'Anyalise version':'Version Anyalise')+'<small>'+(en?'Anya &amp; Elise, as in the show':'Anya &amp; Elise, comme dans la série')+(oOk?'':(en?' · coming soon':' · bientôt'))+'</small>';
+  mb.innerHTML='🌊 '+(en?'Marina version':'Version Marina')+'<small>'+(en?'Maya &amp; Carina':'Maya &amp; Carina')+(mOk?'':(en?' · coming soon':' · bientôt'))+'</small>';
+  o.disabled=!oOk; mb.disabled=!mOk;
+  o.onclick=function(){ closeVersionPicker(); openBook(b.id, true); };
+  mb.onclick=function(){ closeVersionPicker(); openBook(b.marinaId, true); };
+  document.getElementById('vpClose').textContent= en ? 'Cancel' : 'Annuler';
+  document.getElementById('vpOverlay').style.display='flex';
+}
+window.closeVersionPicker=function(){ var o=document.getElementById('vpOverlay'); if(o) o.style.display='none'; };
 
 // Confettis une seule fois par personne après le lancement
 function maybeCelebrate(releaseTs){
@@ -3585,6 +3698,15 @@ initFirebase();
     <div id="accNlSaved" style="display:none;font-size:12.5px;color:#00a651;margin-bottom:12px;">✅ Préférence enregistrée !</div>
     <button class="auth-main" id="accLogout" style="background:var(--card);border:1px solid var(--accent-l);color:var(--accent-l);">Se déconnecter</button>
     <button class="auth-main" id="accClose" style="margin-top:8px;">Fermer</button>
+  </div>
+</div>
+<div class="vp-overlay" id="vpOverlay" onclick="if(event.target===this) closeVersionPicker()">
+  <div class="vp-box" role="dialog" aria-modal="true" aria-labelledby="vpTitle">
+    <h3 id="vpTitle"></h3>
+    <p id="vpText"></p>
+    <button class="vp-btn" id="vpOrig"></button>
+    <button class="vp-btn" id="vpMarina"></button>
+    <button class="vp-close" id="vpClose" onclick="closeVersionPicker()"></button>
   </div>
 </div>
 </body>
