@@ -134,6 +134,7 @@
       "type": "standalone",
       "emoji": "🪞",
       "path": "stories/standalone/sa-what-a-lie",
+      "exclusive": true,
       "tags": [
         "Station 19",
         "Marina",
@@ -296,6 +297,7 @@
       "type": "oneshot",
       "emoji": "💋",
       "path": "stories/oneshots/os-girls-like-girls",
+      "exclusive": true,
       "tags": [
         "Station 19",
         "Marina",
