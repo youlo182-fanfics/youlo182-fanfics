@@ -17,6 +17,10 @@
       ],
       "cover": "stories/covers/lover-you-shouldve-come-over.jpeg",
       "banner": "assets/lover-you-shouldve-come-over-banner.jpeg",
+      "exclusive": {
+        "fr": "En entier, en exclusivité",
+        "en": "Full story, exclusive"
+      },
       "releaseAt": "2027-01-01T12:01:00+01:00",
       "notice": {
         "fr": "✨ Cette histoire sera aussi disponible en version Marina.",

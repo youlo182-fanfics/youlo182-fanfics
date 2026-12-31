@@ -1003,7 +1003,12 @@ function isRecentRelease(b){
 }
 function newChaptersCount(b){ var s=getSeenCount(b); if(s===null) return 0; return Math.max(0, bookChapterCount(b)-s); }
 // Badge "Exclusivite" : histoire publiee uniquement sur le site (champ "exclusive": true dans stories.json)
-function exclBadgeHTML(b){ return (b && b.exclusive) ? '<span class="excl-badge">💎 '+(lang==='fr'?'Exclusivité':'Exclusive')+'</span>' : ''; }
+// "exclusive" peut aussi etre un texte perso : {"fr": "...", "en": "..."} (ex : en entier en exclusivite)
+function exclBadgeHTML(b){
+  if(!b || !b.exclusive) return '';
+  var x=b.exclusive, txt=(typeof x==='object') ? (x[lang]||x.fr||x.en) : (lang==='fr'?'Exclusivité':'Exclusive');
+  return '<span class="excl-badge">💎 '+txt+'</span>';
+}
 function newBadgeHTML(b){
   var n=newChaptersCount(b);
   if(n>0) return '<span class="new-badge">✨ '+(n>1 ? (n+(lang==='fr'?' nouveaux chapitres':' new chapters')) : (lang==='fr'?'Nouveau chapitre':'New chapter'))+'</span>';
@@ -3264,7 +3269,7 @@ async function loadRealStories(){
           banner: s.banner || null,         // image paysage 16:9 pour la bannière d'accueil
           noCountdown: !!s.noCountdown,     // true = date pas encore fixée : badge Bientôt sans décompte
           universe: s.universe || 'station19',   // univers : station19 / thebody
-          exclusive: !!s.exclusive,         // badge Exclusivite (pas encore sur Wattpad/AO3)
+          exclusive: s.exclusive || false,  // badge Exclusivite (true, ou texte perso {fr,en})
           notice: s.notice || null,         // phrase en gras/couleur sous le synopsis (ex : version Marina)
           marinaId: s.marina ? (s.id + '-marina') : null,
           fr: mapLang(s.fr),
