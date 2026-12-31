@@ -1771,6 +1771,19 @@ window.doRestart=function(){
 // ---- UNIVERS + TYPES ----
 // Histoire visible dans la liste : sortie, pas cachée (version Marina = fiche cachée), avec au moins 1 chapitre.
 function hasChapters(b){ return !!(((b.fr&&b.fr.chapters)||[]).length || ((b.en&&b.en.chapters)||[]).length); }
+// Cle de tri d'une carte (histoire seule = [b], saga = ses tomes).
+// fresh : sortie il y a moins de 14 jours (comme le badge Nouveau) ou nouveaux chapitres pour cette lectrice.
+var __libIdx=0;
+function libSortKey(list){
+  var fresh=0, rel=0, views=0;
+  list.forEach(function(b){
+    var t=b.releaseAt ? new Date(b.releaseAt).getTime() : 0;
+    if(isRecentRelease(b)){ fresh=1; if(t>rel) rel=t; }
+    else if(newChaptersCount(b)>0){ fresh=1; }
+    views+=(__viewStats[b.id]||0);
+  });
+  return {fresh:fresh, rel:rel, views:views, i:__libIdx++};
+}
 function isListable(b){
   if(b.hidden) return false;
   if(b.releaseAt && Date.now() < new Date(b.releaseAt).getTime()) return false;
@@ -1843,7 +1856,7 @@ function renderLibrary(){
       sagas[b.serie].push(b);
     } else { singles.push(b); }
   });
-  let out='';
+  const items=[];
   // Cartes de sagas (niveau 2 accessible au clic)
   sagaOrder.forEach(function(name){
     const tomes=sagas[name];
@@ -1854,7 +1867,7 @@ function renderLibrary(){
     const emoji=meta.emoji||tomes[0].emoji||'📖';
     const tags=meta.tags||tomes[0].tags||[];
     const nbTomes=tomes.length;
-    out+='<div class="book" onclick="openSaga(\''+name.replace(/'/g,"\\'")+'\')">'+
+    items.push({k:libSortKey(tomes),h:'<div class="book" onclick="openSaga(\''+name.replace(/'/g,"\\'")+'\')">'+
       '<div class="cover">'+coverImg(tomes[0])+'</div>'+
       '<div class="book-info" style="flex:1">'+
         '<div style="display:flex;align-items:center;gap:10px;margin-bottom:2px;"><h3>'+title+'</h3><span class="type-badge">'+(lang==='fr'?'Saga':'Series')+'</span></div>'+
@@ -1863,14 +1876,14 @@ function renderLibrary(){
         '<div class="tags">'+tags.map(t=>'<span class="tag">'+t+'</span>').join('')+'</div>'+
         '<div style="margin-top:10px;color:var(--accent-l);font-weight:700;font-size:13px;">'+(lang==='fr'?'Voir les tomes →':'View books →')+'</div>'+
       '</div>'+
-    '</div>';
+    '</div>'});
   });
   // Cartes simples (one-shots / stand-alones)
-  out+=singles.map(function(b){
+  singles.forEach(function(b){
     // Secours : si la langue courante n'a pas de contenu, on retombe sur l'autre
     const d=(b[lang] && b[lang].chapters) ? b[lang] : (b.fr && b.fr.chapters ? b.fr : (b.en||{chapters:[],title:'',summary:''}));
     const total=(d.chapters||[]).length;
-    return '<div class="book" onclick="openBook(\''+b.id+'\')">'+
+    items.push({k:libSortKey([b]),h:'<div class="book" onclick="openBook(\''+b.id+'\')">'+
       '<div class="cover">'+coverImg(b)+'</div>'+
       '<div class="book-info" style="flex:1">'+
         '<div style="display:flex;align-items:center;gap:10px;margin-bottom:2px;"><h3>'+d.title+'</h3><span class="type-badge">'+TYPE_LABEL[b.type]+'</span></div>'+
@@ -1880,9 +1893,11 @@ function renderLibrary(){
         '<div class="tags">'+b.tags.map(t=>'<span class="tag">'+t+'</span>').join('')+'</div>'+
         '<div class="progress-mini" id="pm_'+b.id+'" style="display:none;"><div class="bar"><div class="fill" style="width:0"></div></div><div class="lbl"></div></div>'+
       '</div>'+
-    '</div>';
-  }).join('');
-  list.innerHTML=out;
+    '</div>'});
+  });
+  // Ordre : nouveautes d'abord (la plus recente en premier), puis les plus lues
+  items.sort(function(a,b){ return (b.k.fresh-a.k.fresh) || (b.k.rel-a.k.rel) || (b.k.views-a.k.views) || (a.k.i-b.k.i); });
+  list.innerHTML=items.map(function(x){ return x.h; }).join('');
   // Enrich progress for single books only
   singles.forEach(function(b){
     Promise.resolve(getProgress(b.id+'_'+lang)).then(function(p){
@@ -3201,6 +3216,7 @@ document.addEventListener('visibilitychange', function(){
 // Charge les vraies histoires depuis stories.json (chapitres à la demande).
 // Si le fichier est absent (ex: aperçu hors-ligne), on garde les démos.
 var __viewStats = {};   // bookId -> nombre de vues (depuis stats/totals.byStory)
+try{ __viewStats = JSON.parse(safeGet('viewStatsCache','{}')) || {}; }catch(e){ __viewStats = {}; }   // dernier comptage connu : tri immediat sans attendre Firebase
 // Texte du compteur de vues sur les cartes ("1 lecture" au singulier, rien si 0)
 function viewsHTML(n){ if(!n) return ''; return ' · 👁️ '+n+(lang==='fr'?' lecture':' read')+(n>1?'s':''); }
 async function loadViewStats(){
@@ -3210,6 +3226,7 @@ async function loadViewStats(){
     if(snap.exists()){
       var by = snap.data().byStory || {};
       Object.keys(by).forEach(function(id){ __viewStats[id] = (by[id]&&by[id].views)||0; });
+      safeSet('viewStatsCache', JSON.stringify(__viewStats));
     }
   }catch(e){ /* silencieux */ }
 }
